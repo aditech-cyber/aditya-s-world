@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Subhas Chandra Bose - Biography</title>
+  <style>
+    /* Reset and base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Georgia", serif;
+      background-color: #faf7f2;
+      color: #3a3a3a;
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 3rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    header {
+      background-color: #f0ebe4;
+      border-bottom: 3px solid #b8a692;
+      padding: 3rem 0 2rem;
+      text-align: center;
+      font-style: italic;
+      color: #4b4239;
+      letter-spacing: 0.1em;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 3rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-family: "Georgia", serif;
+      color: #362f28;
+      line-height: 1.1;
+    }
+    header p {
+      margin-top: 0.5rem;
+      font-weight: 500;
+      font-size: 1.3rem;
+      color: #6b6156;
+      letter-spacing: 0.05em;
+    }
+
+    section.bio h2 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #574f45;
+      border-bottom: 3px solid #b8a692;
+      padding-bottom: 0.3rem;
+      margin-bottom: 2rem;
+      font-family: "Georgia", serif;
+    }
+
+    section.bio h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #6b6053;
+      margin-top: 3rem;
+      margin-bottom: 0.6rem;
+      font-family: "Georgia", serif;
+    }
+
+    section.bio p {
+      font-size: 1.05rem;
+      color: #4a473e;
+      text-align: justify;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.01em;
+    }
+
+    section.bio em {
+      font-style: italic;
+      color: #7a746d;
+      font-size: 0.95rem;
+    }
+
+    /* Image styling */
+    a img#smallImg {
+      width: 200px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      margin-bottom: 2rem;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    a img#smallImg:hover,
+    a img#smallImg:focus {
+      transform: scale(1.08);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #f0ebe4;
+      border-top: 3px solid #b8a692;
+      padding: 1.25rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #6b6156;
+      font-family: "Georgia", serif;
+      letter-spacing: 0.05em;
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(20, 20, 20, 0.95);
+      overflow: auto;
+      padding: 5vh 0;
+      text-align: center;
+    }
+
+    .modal[aria-hidden="false"] {
+      display: block;
+    }
+
+    .modal-content {
+      max-width: 80%;
+      max-height: 80vh;
+      border-radius: 14px;
+      box-shadow: 0 0 40px rgba(255,255,255,0.3);
+      transition: transform 0.3s ease;
+      cursor: zoom-out;
+      user-select: none;
+      margin: 0 auto;
+    }
+    .modal-content:focus {
+      outline: 3px solid #b8a692;
+      outline-offset: 6px;
+    }
+    .modal-content:hover {
+      transform: scale(1.04);
+    }
+
+    .close {
+      position: fixed;
+      top: 1.5rem;
+      right: 2rem;
+      color: #dcd7cf;
+      font-size: 3.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      font-family: "Georgia", serif;
+      background: transparent;
+      border: none;
+      transition: color 0.3s ease;
+      padding: 0;
+      line-height: 1;
+    }
+    .close:hover,
+    .close:focus {
+      color: #b8a692;
+      outline: none;
+    }
+
+    #caption {
+      margin-top: 1rem;
+      color: #dcd7cf;
+      font-style: italic;
+      font-family: "Georgia", serif;
+      font-size: 1.1rem;
+      max-width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+      user-select: none;
+    }
+
+    /* Accessibility focus outline for links */
+    a:focus {
+      outline: 3px solid #b8a692;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Subhas Chandra Bose</h1>
+      <p>Freedom Fighter</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="bio" aria-labelledby="bio-title">
+      <div class="container">
+        <h2 id="bio-title">About</h2>
+
+        <!-- Clickable photo (opens modal) -->
+        <a href="#" aria-describedby="caption" aria-controls="imgModal" aria-haspopup="dialog" role="button" tabindex="0" id="imgTrigger" aria-label="Open larger image of Subhas Chandra Bose">
+          <img 
+            src="netaji3.jpg" 
+            alt="Portrait of Subhas Chandra Bose" 
+            id="smallImg"
+            loading="lazy"
+            width="200"
+            height="auto"
+            />
+        </a>
+
+        <h3>🎨 Early Life</h3>
+        <p>
+          Subhas Chandra Bose was born on January 23, 1897, in Cuttack, Odisha. His father, Janakinath Bose, was a prominent lawyer. Subhas was an exceptional student and graduated with a first-class degree in Philosophy from Presidency College, Calcutta. He later went to England to prepare for the Indian Civil Services (ICS) exam, which he passed in 1920. However, moved by the Jallianwala Bagh massacre, he resigned from the ICS in 1921 to join the freedom struggle.
+        </p>
+
+        <h3>🇮🇳 Role in India's Freedom Movement</h3>
+        <p>
+          Bose joined the Indian National Congress and worked closely with leaders like Chittaranjan Das. He became the President of the Indian National Congress in 1938. Due to differences in approach, he later formed the Forward Bloc in 1939 to unite all anti-British forces.
+        </p>
+
+        <h3>Formation of the Indian National Army (INA)</h3>
+        <p>
+          During World War II, Bose sought international support for India's independence. He traveled to Germany and then to Japan, where he formed the Indian National Army (INA), also known as the Azad Hind Fauj, to fight against British rule. He declared the formation of the Azad Hind Government in 1943 and became its first President.
+        </p>
+
+        <h3>🕊️ Legacy</h3>
+        <p>
+          Bose's famous slogan, "Give me blood, and I will give you freedom", inspired many to join the freedom movement. He is remembered as a courageous and determined leader who played a significant role in India's struggle for independence. His exact date of death remains a subject of controversy, but his legacy continues to inspire generations.
+        </p>
+
+        <p><em>Note: This biography is based on historical records and may vary slightly depending on different sources.</em></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Structure -->
+  <div id="imgModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image preview modal">
+    <button class="close" aria-label="Close modal">&times;</button>
+    <img class="modal-content" id="largeImg" alt="Large portrait of Subhas Chandra Bose" tabindex="0" />
+    <div id="caption"></div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Your Name. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Elements
+    const modal = document.getElementById('imgModal');
+    const smallImg = document.getElementById('smallImg');
+    const largeImg = document.getElementById('largeImg');
+    const caption = document.getElementById('caption');
+    const closeBtn = modal.querySelector('.close');
+    const imgTrigger = document.getElementById('imgTrigger');
+
+    // Large image URL (can be different for higher res)
+    const largeImgURL = 'netaji3.jpg';
+
+    // Open modal function
+    function openModal() {
+      modal.style.display = 'block';
+      modal.setAttribute('aria-hidden', 'false');
+      largeImg.src = largeImgURL;
+      caption.textContent = smallImg.alt;
+      closeBtn.focus();
+      // Trap focus inside modal (basic)
+      document.addEventListener('focus', trapFocus, true);
+    }
+
+    // Close modal function
+    function closeModal() {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+      largeImg.src = '';
+      caption.textContent = '';
+      imgTrigger.focus();
+      document.removeEventListener('focus', trapFocus, true);
+    }
+
+    // Trap focus inside modal for accessibility
+    function trapFocus(event) {
+      if (!modal.contains(event.target)) {
+        event.stopPropagation();
+        closeBtn.focus();
+      }
+    }
+
+    // Open modal on image click or Enter/Space on link
+    smallImg.addEventListener('click', openModal);
+    imgTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal();
+      }
+    });
+
+    // Close modal on close button click
+    closeBtn.addEventListener('click', closeModal);
+
+    // Close modal when clicking outside image
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.style.display === 'block') {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
